@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { useProducts } from '../features/products/hooks';
@@ -14,15 +14,16 @@ export default function ProductListPage() {
   const toast = useToast();
 
   const [page, setPage] = useState(1);
-  const [search, setSearch] = useState(searchParams.get('search') || '');
-  const [debouncedSearch, setDebouncedSearch] = useState(search);
+  const debouncedSearch = searchParams.get('search') || '';
   const [category, setCategory] = useState('');
   const [sort, setSort] = useState('newest');
 
-  useEffect(() => {
-    const t = setTimeout(() => setDebouncedSearch(search), 400);
-    return () => clearTimeout(t);
-  }, [search]);
+  // Go back to page 1 when the search changes
+  const [lastSearch, setLastSearch] = useState(debouncedSearch);
+  if (lastSearch !== debouncedSearch) {
+    setLastSearch(debouncedSearch);
+    setPage(1);
+  }
 
   const params = {
     page,
@@ -46,6 +47,12 @@ export default function ProductListPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6">
+      {!debouncedSearch && (
+        <section className="mb-6 rounded-2xl bg-indigo-800 text-white px-6 py-10 sm:px-10">
+          <h1 className="text-3xl sm:text-4xl font-bold">Find what you need at ShopHub</h1>
+          <p className="mt-3 max-w-xl text-indigo-100">Browse by category, sort by price or rating, and check out with Razorpay (test mode).</p>
+        </section>
+      )}
       <div className="flex flex-col md:flex-row gap-6">
         {/* Sidebar filters */}
         <aside className="w-full md:w-56 shrink-0 space-y-4">
@@ -102,23 +109,20 @@ export default function ProductListPage() {
         {/* Main */}
         <div className="flex-1 min-w-0">
           <div className="mb-4 flex items-center justify-between">
-            <h1 className="text-xl font-bold text-slate-800">
-              {debouncedSearch ? `Results for "${debouncedSearch}"` : 'All Products'}
-            </h1>
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(1);
-              }}
-              placeholder="Search..."
-              className="px-3 py-1.5 border border-slate-200 rounded-lg text-sm w-48 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
+            <h2 className="text-xl font-bold text-slate-800">
+              {debouncedSearch ? `Results for "${debouncedSearch}"` : 'All products'}
+            </h2>
+            {debouncedSearch && (
+              <Link to="/" className="text-sm font-medium text-indigo-600">Clear search</Link>
+            )}
           </div>
 
           {isLoading ? (
-            <div className="text-center py-20 text-slate-400">Loading products...</div>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" aria-label="Loading products">
+              {Array.from({ length: 8 }, (_, i) => (
+                <div key={i} className="aspect-[3/4] rounded-xl bg-slate-200 motion-safe:animate-pulse" />
+              ))}
+            </div>
           ) : products.length === 0 ? (
             <div className="bg-white rounded-xl border p-12 text-center text-slate-500">
               No products found

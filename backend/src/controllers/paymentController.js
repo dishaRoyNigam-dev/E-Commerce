@@ -1,5 +1,5 @@
 import Order from '../models/Order.js';
-import Product from '../models/Product.js';
+import { settlePayment } from '../services/settlePayment.js';
 import WebhookEvent from '../models/WebhookEvent.js';
 import ApiError from '../utils/ApiError.js';
 import catchAsync from '../utils/catchAsync.js';
@@ -62,32 +62,18 @@ export const verifyPayment = catchAsync(async (req, res) => {
     return res.json({ success: true, data: order, message: 'Already verified' });
   }
 
+  // The signature must belong to THIS order, not another payment of the same user
+  if (razorpayOrderId !== order.razorpayOrderId) {
+    throw new ApiError(400, 'Payment does not match this order');
+  }
   const valid = verifyPaymentSignature({ razorpayOrderId, razorpayPaymentId, razorpaySignature });
   if (!valid) throw new ApiError(400, 'Invalid payment signature');
 
-  // Decrement stock atomically (prevent overselling)
-  for (const item of order.items) {
-    const updated = await Product.findOneAndUpdate(
-      { _id: item.productId, stock: { $gte: item.qty } },
-      { $inc: { stock: -item.qty } },
-      { new: true }
-    );
-    if (!updated) {
-      // Rollback previous decrements? Mark payment as failed
-      order.paymentStatus = 'failed';
-      await order.save();
-      throw new ApiError(400, `Out of stock during checkout: ${item.name}. Contact support.`);
-    }
+  const settled = await settlePayment(order._id, razorpayPaymentId);
+  if (settled.paymentStatus !== 'paid') {
+    throw new ApiError(409, 'Order could not be fulfilled. It is marked for a refund.');
   }
-
-  order.paymentStatus = 'paid';
-  order.status = 'confirmed';
-  order.razorpayPaymentId = razorpayPaymentId;
-  order.razorpaySignature = razorpaySignature;
-  order.paidAt = new Date();
-  await order.save();
-
-  res.json({ success: true, data: order });
+  res.json({ success: true, data: settled });
 });
 
 // POST /api/payments/webhook  — raw body (bypass JSON parser)
@@ -102,7 +88,7 @@ export const razorpayWebhook = async (req, res) => {
     }
 
     const event = JSON.parse(rawBody.toString());
-    const eventId = event.id || event.event_id || `evt_${Date.now()}`;
+    const eventId = req.headers['x-razorpay-event-id'] || event.id || signature;
 
     // Idempotency — skip if already processed
     const existing = await WebhookEvent.findOne({ eventId });
@@ -118,30 +104,7 @@ export const razorpayWebhook = async (req, res) => {
 
       if (rzpOrderId) {
         const order = await Order.findOne({ razorpayOrderId: rzpOrderId });
-        if (order && order.paymentStatus !== 'paid') {
-          // Same logic as verifyPayment: decrement stock + mark paid
-          let stockOk = true;
-          for (const item of order.items) {
-            const updated = await Product.findOneAndUpdate(
-              { _id: item.productId, stock: { $gte: item.qty } },
-              { $inc: { stock: -item.qty } }
-            );
-            if (!updated) {
-              stockOk = false;
-              break;
-            }
-          }
-          if (stockOk) {
-            order.paymentStatus = 'paid';
-            order.status = 'confirmed';
-            order.razorpayPaymentId = rzpPaymentId;
-            order.paidAt = new Date();
-            await order.save();
-            console.log(`✅ Webhook: Order ${order._id} confirmed via payment.captured`);
-          } else {
-            console.warn(`⚠️ Webhook: Stock insufficient for order ${order._id}`);
-          }
-        }
+        if (order) await settlePayment(order._id, rzpPaymentId);
       }
     }
 

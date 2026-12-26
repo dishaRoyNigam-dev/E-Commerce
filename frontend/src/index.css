@@ -1,2 +1,44 @@
 @import "tailwindcss";
-html, body, #root { height: 100%; margin: 0; font-family: system-ui, sans-serif; }
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #111827;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-brand {
+  font-family: 'Oswald', sans-serif;
+}
+
+/* Hide scrollbars on horizontal carousels while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Burgundy satin texture for Steal Deals cards */
+.steal-deal-bg {
+  background:
+    radial-gradient(120% 90% at 20% 15%, rgba(165, 36, 59, 0.72) 0%, transparent 60%),
+    radial-gradient(90% 110% at 85% 85%, rgba(130, 18, 39, 0.65) 0%, transparent 65%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    linear-gradient(145deg, #4b0816 0%, #741226 48%, #38050f 100%);
+}

@@ -5,8 +5,12 @@ import ErrorBoundary from './components/ErrorBoundary';
 import ProtectedRoute from './components/ProtectedRoute';
 import StorefrontLayout from './layouts/StorefrontLayout';
 import AdminLayout from './layouts/AdminLayout';
-import ProductListPage from './pages/ProductListPage';
+import HomePage from './pages/HomePage';
+import CollectionPage from './pages/CollectionPage';
 import ProductDetailPage from './pages/ProductDetailPage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import PolicyPage from './pages/PolicyPage';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
 import MyOrdersPage from './pages/MyOrdersPage';
@@ -25,8 +29,14 @@ export default function App() {
         <ToastProvider>
           <Routes>
             <Route element={<StorefrontLayout />}>
-              <Route path="/" element={<ProductListPage />} />
+              <Route path="/" element={<HomePage />} />
+              <Route path="/collections" element={<CollectionPage />} />
+              <Route path="/collections/:slug" element={<CollectionPage />} />
+              <Route path="/shop" element={<CollectionPage />} />
               <Route path="/products/:id" element={<ProductDetailPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/policies/:type" element={<PolicyPage />} />
               <Route path="/cart" element={<CartPage />} />
               <Route
                 path="/checkout"

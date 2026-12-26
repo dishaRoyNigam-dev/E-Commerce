@@ -94,11 +94,12 @@ export const updateOrderStatus = catchAsync(async (req, res) => {
 
   // If cancelling a paid order → restore stock + mark refund pending
   if (status === 'cancelled' && order.status !== 'cancelled') {
-    for (const item of order.items) {
-      await Product.findByIdAndUpdate(item.productId, { $inc: { stock: item.qty } });
-    }
+    // Stock is only taken on payment, so only paid orders give it back
     if (order.paymentStatus === 'paid') {
-      order.paymentStatus = 'refunded';
+      for (const item of order.items) {
+        await Product.findByIdAndUpdate(item.productId, { $inc: { stock: item.qty } });
+      }
+      order.paymentStatus = 'refund_pending';
     }
   }
 
