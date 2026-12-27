@@ -69,7 +69,7 @@ export const createProduct = catchAsync(async (req, res) => {
   const images = [];
   if (req.files?.length) {
     for (const file of req.files) {
-      const result = await uploadBuffer(file.buffer);
+      const result = await uploadBuffer(file.buffer, 'ecommerce/products', file.mimetype);
       images.push({ url: result.secure_url, publicId: result.public_id });
     }
   }
@@ -102,7 +102,7 @@ export const updateProduct = catchAsync(async (req, res) => {
 
   if (req.files?.length) {
     for (const file of req.files) {
-      const result = await uploadBuffer(file.buffer);
+      const result = await uploadBuffer(file.buffer, 'ecommerce/products', file.mimetype);
       product.images.push({ url: result.secure_url, publicId: result.public_id });
     }
   }

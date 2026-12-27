@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
+import path from 'path';
 import env from './config/env.js';
 import routes from './routes/index.js';
 import { notFound, errorHandler } from './middlewares/errorHandler.js';
@@ -11,9 +12,10 @@ import { razorpayWebhook } from './controllers/paymentController.js';
 
 const app = express();
 
-app.use(helmet());
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors({ origin: env.CLIENT_URL, credentials: true }));
 app.use(cookieParser());
+app.use('/uploads', express.static(path.resolve('uploads')));
 
 // 🔥 CRITICAL: webhook raw body — BEFORE express.json()
 app.post(
