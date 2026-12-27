@@ -213,7 +213,7 @@ const CATEGORY_BLUEPRINTS = [
     name: 'Jewellery',
     sizes: JEWELLERY_SIZES,
     basePrice: 399,
-    priceStep: 25,
+    priceStep: 35,
     styles: [
       'Sunburst Sculpted',
       'Herringbone Layered',
@@ -223,8 +223,6 @@ const CATEGORY_BLUEPRINTS = [
       'Kundan Crescent',
       'Pavé Crystal Tennis',
       'Minimalist Snake Chain',
-      'Hammered Coin',
-      'Celestial Starburst',
     ],
     items: [
       'Statement Earrings',
@@ -232,14 +230,20 @@ const CATEGORY_BLUEPRINTS = [
       'Cuff Bracelet',
       'Hoop Earrings',
       'Pendant Set',
+      'Drop Earrings',
+      'Tennis Bracelet',
+      'Layered Necklace',
     ],
-    colors: ['18k Gold', 'Rose Gold', 'Sterling Silver', 'Champagne', 'Antique Brass'],
+    colors: ['18k Gold', 'Rose Gold', 'Sterling Silver', 'Champagne', 'Antique Brass', 'Pearl White', 'Gold Vermeil', 'Warm Gold'],
     images: [
       'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=700&q=80',
     ],
   },
   {
@@ -247,7 +251,7 @@ const CATEGORY_BLUEPRINTS = [
     name: 'Heels',
     sizes: FOOTWEAR_SIZES,
     basePrice: 1099,
-    priceStep: 40,
+    priceStep: 60,
     styles: [
       'Strappy Metallic',
       'Pointed-Toe Slingback',
@@ -257,8 +261,6 @@ const CATEGORY_BLUEPRINTS = [
       'Ankle-Wrap Stiletto',
       'Patent Kitten',
       'Velvet Platform',
-      'Minimalist Barely-There',
-      'Satin Knot',
     ],
     items: [
       'Stiletto Heels',
@@ -266,14 +268,20 @@ const CATEGORY_BLUEPRINTS = [
       'Kitten Heels',
       'Platform Heels',
       'Evening Mules',
+      'Sandal Heels',
+      'Court Heels',
+      'Party Heels',
     ],
-    colors: ['Champagne', 'Noir', 'Burgundy', 'Ivory', 'Silver'],
+    colors: ['Champagne', 'Noir', 'Burgundy', 'Ivory', 'Silver', 'Rosewood', 'Espresso', 'Midnight'],
     images: [
       'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1535043934128-cf0b28d52f95?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1518049362265-d5b2a6467637?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1581101767113-1677fc2beaa8?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1596702874230-b5706dfb5bc7?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80&sat=-30',
     ],
   },
   {
@@ -281,7 +289,7 @@ const CATEGORY_BLUEPRINTS = [
     name: 'Shoes',
     sizes: FOOTWEAR_SIZES,
     basePrice: 1199,
-    priceStep: 45,
+    priceStep: 70,
     styles: [
       'Minimalist Platform',
       'Chunky Penny',
@@ -291,8 +299,6 @@ const CATEGORY_BLUEPRINTS = [
       'Canvas Low-Top',
       'Lug-Sole Chelsea',
       'Woven Leather',
-      'Sporty Runner',
-      'buckle Mary Jane',
     ],
     items: [
       'Leather Sneakers',
@@ -300,14 +306,20 @@ const CATEGORY_BLUEPRINTS = [
       'Ballet Flats',
       'Ankle Boots',
       'Court Shoes',
+      'Platform Trainers',
+      'Suede Sneakers',
+      'Mule Flats',
     ],
-    colors: ['Off-White', 'Espresso', 'Black', 'Taupe', 'Mocha'],
+    colors: ['Off-White', 'Espresso', 'Black', 'Taupe', 'Mocha', 'Sandstone', 'Ivory', 'Charcoal'],
     images: [
       'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=700&q=80',
     ],
   },
   {
@@ -315,7 +327,7 @@ const CATEGORY_BLUEPRINTS = [
     name: 'Skirts',
     sizes: APPAREL_SIZES,
     basePrice: 649,
-    priceStep: 30,
+    priceStep: 45,
     styles: [
       'Bias-Cut Satin',
       'Tailored Pleated',
@@ -325,8 +337,6 @@ const CATEGORY_BLUEPRINTS = [
       'Sculpted Pencil',
       'Ruched Bodycon',
       'A-Line Poplin',
-      'Velvet Asymmetric',
-      'Micro Tennis',
     ],
     items: [
       'Midi Skirt',
@@ -334,14 +344,18 @@ const CATEGORY_BLUEPRINTS = [
       'Maxi Skirt',
       'Wrap Skirt',
       'Pleated Skirt',
+      'Column Skirt',
+      'Tennis Skirt',
+      'Slip Skirt',
     ],
-    colors: ['Espresso', 'Charcoal', 'Burgundy', 'Ivory', 'Olive'],
+    colors: ['Espresso', 'Charcoal', 'Burgundy', 'Ivory', 'Olive', 'Noir', 'Camel', 'Navy'],
     images: [
       'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1577900232427-18219b9166a0?auto=format&fit=crop&w=700&q=80',
-      'https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1582142306909-195724d33ffc?auto=format&fit=crop&w=700&q=80',
     ],
   },
   {
@@ -349,7 +363,7 @@ const CATEGORY_BLUEPRINTS = [
     name: 'Short Dresses',
     sizes: APPAREL_SIZES,
     basePrice: 899,
-    priceStep: 35,
+    priceStep: 55,
     styles: [
       'Ruched Satin',
       'Sculpted Blazer',
@@ -359,8 +373,6 @@ const CATEGORY_BLUEPRINTS = [
       'Cowl Neck Slip',
       'Wrap Velvet',
       'Puff Sleeve Babydoll',
-      'Cut-Out Bodycon',
-      'A-Line Poplin',
     ],
     items: [
       'Mini Short Dress',
@@ -368,14 +380,20 @@ const CATEGORY_BLUEPRINTS = [
       'Bodycon Short Dress',
       'Shift Short Dress',
       'Wrap Short Dress',
+      'Slip Short Dress',
+      'Cocktail Short Dress',
+      'Skater Short Dress',
     ],
-    colors: ['Burgundy', 'Noir', 'Emerald', 'Champagne', 'Crimson'],
+    colors: ['Burgundy', 'Noir', 'Emerald', 'Champagne', 'Crimson', 'Ivory', 'Cobalt', 'Rosewood'],
     images: [
       'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1612336307429-8a898d10e223?auto=format&fit=crop&w=700&q=80',
     ],
   },
   {
@@ -383,7 +401,7 @@ const CATEGORY_BLUEPRINTS = [
     name: 'Shirts',
     sizes: APPAREL_SIZES,
     basePrice: 599,
-    priceStep: 25,
+    priceStep: 35,
     styles: [
       'Stippled Stripes',
       'Pinstripes Flared',
@@ -391,10 +409,6 @@ const CATEGORY_BLUEPRINTS = [
       'Satin Drape',
       'Tailored Cinched',
       'Oversized Boyfriend',
-      'French Cuff',
-      'Cropped Boxy',
-      'Mandarin Collar',
-      'Ribbed Stretch',
     ],
     items: [
       'Flared Sleeves Shirt',
@@ -402,6 +416,7 @@ const CATEGORY_BLUEPRINTS = [
       'Relaxed Shirt',
       'Waist-Tie Shirt',
       'Tailored Shirt',
+      'Poplin Shirt',
     ],
     colors: ['Red', 'Beige', 'Black', 'Brown', 'Sky Blue', 'Butter Yellow'],
     images: [
@@ -410,6 +425,7 @@ const CATEGORY_BLUEPRINTS = [
       'https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1604695573706-53170668f6a6?auto=format&fit=crop&w=700&q=80',
     ],
   },
   {
@@ -417,7 +433,7 @@ const CATEGORY_BLUEPRINTS = [
     name: 'Topwear',
     sizes: APPAREL_SIZES,
     basePrice: 449,
-    priceStep: 20,
+    priceStep: 30,
     styles: [
       'Off-Shoulder Sculpted',
       'Sweetheart Corset',
@@ -425,10 +441,6 @@ const CATEGORY_BLUEPRINTS = [
       'Ribbed Halter',
       'Square-Neck Knit',
       'Mesh Ruched',
-      'Backless Tie-Up',
-      'Satin Cami',
-      'Cropped Henley',
-      'Wrap Ballet',
     ],
     items: [
       'Knit Top',
@@ -436,14 +448,16 @@ const CATEGORY_BLUEPRINTS = [
       'Crop Top',
       'Bodysuit',
       'Halter Top',
+      'Draped Top',
     ],
-    colors: ['Noir', 'Ivory', 'Mocha', 'Wine', 'Sage'],
+    colors: ['Noir', 'Ivory', 'Mocha', 'Wine', 'Sage', 'Espresso'],
     images: [
       'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1554568218-0f1715e72254?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80',
     ],
   },
   {
@@ -451,7 +465,7 @@ const CATEGORY_BLUEPRINTS = [
     name: 'Coord Sets',
     sizes: APPAREL_SIZES,
     basePrice: 1199,
-    priceStep: 40,
+    priceStep: 65,
     styles: [
       'Tailored Vest & Trouser',
       'Linen Resort',
@@ -459,10 +473,6 @@ const CATEGORY_BLUEPRINTS = [
       'Satin Blazer & Skirt',
       'Cropped Shirt & Shorts',
       'Pleated Plissé',
-      'Utility Cargo',
-      'Bouclé Tweed',
-      'Wrap Top & Wide-Leg',
-      'Relaxed Poplin',
     ],
     items: [
       'Two-Piece Coord Set',
@@ -470,14 +480,16 @@ const CATEGORY_BLUEPRINTS = [
       'Skirt Coord Set',
       'Trouser Coord Set',
       'Resort Coord Set',
+      'Knit Coord Set',
     ],
-    colors: ['Crimson', 'Sand', 'Charcoal', 'Ivory', 'Espresso'],
+    colors: ['Crimson', 'Sand', 'Charcoal', 'Ivory', 'Espresso', 'Olive'],
     images: [
-      'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=80',
-      'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1483985988635-f77933119e71?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=700&q=80',
     ],
   },
   {
@@ -485,7 +497,7 @@ const CATEGORY_BLUEPRINTS = [
     name: 'Jackets',
     sizes: APPAREL_SIZES,
     basePrice: 1399,
-    priceStep: 50,
+    priceStep: 75,
     styles: [
       'Cropped Faux Leather',
       'Oversized Wool-Blend',
@@ -493,10 +505,6 @@ const CATEGORY_BLUEPRINTS = [
       'Structured Tweed',
       'Boxy Denim',
       'Suede Biker',
-      'Double-Breasted',
-      'Quilted Bomber',
-      'Satin Varsity',
-      'Tailored Cropped',
     ],
     items: [
       'Moto Jacket',
@@ -504,14 +512,16 @@ const CATEGORY_BLUEPRINTS = [
       'Trench Coat',
       'Bomber Jacket',
       'Denim Jacket',
+      'Biker Jacket',
     ],
-    colors: ['Noir', 'Oxblood', 'Camel', 'Chocolate', 'Slate'],
+    colors: ['Noir', 'Oxblood', 'Camel', 'Chocolate', 'Slate', 'Ivory'],
     images: [
       'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&q=80',
     ],
   },
   {
@@ -519,7 +529,7 @@ const CATEGORY_BLUEPRINTS = [
     name: 'Sweatshirts',
     sizes: APPAREL_SIZES,
     basePrice: 799,
-    priceStep: 30,
+    priceStep: 45,
     styles: [
       'Oversized Heavyweight',
       'Varsity Graphic',
@@ -527,10 +537,6 @@ const CATEGORY_BLUEPRINTS = [
       'Cropped Raw-Hem',
       'Washed Vintage',
       'Dropped-Shoulder',
-      'Embossed Monogram',
-      'Fleece-Lined',
-      'Contrast Piped',
-      'Boxy Crewneck',
     ],
     items: [
       'Fleece Sweatshirt',
@@ -538,14 +544,16 @@ const CATEGORY_BLUEPRINTS = [
       'Crewneck Pullover',
       'Graphic Sweatshirt',
       'Cropped Hoodie',
+      'Boxy Sweatshirt',
     ],
-    colors: ['Mocha', 'Heather Grey', 'Burgundy', 'Midnight', 'Cream'],
+    colors: ['Mocha', 'Heather Grey', 'Burgundy', 'Midnight', 'Cream', 'Sage'],
     images: [
       'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80',
     ],
   },
   {
@@ -553,7 +561,7 @@ const CATEGORY_BLUEPRINTS = [
     name: 'Bottoms',
     sizes: APPAREL_SIZES,
     basePrice: 799,
-    priceStep: 30,
+    priceStep: 50,
     styles: [
       'Tailored High-Waist',
       'Pleated Front',
@@ -561,10 +569,6 @@ const CATEGORY_BLUEPRINTS = [
       'Flared Split-Hem',
       'Utility Parachute',
       'Straight-Leg Vintage',
-      'Pinstripe Suiting',
-      'Fluid Palazzo',
-      'Cigarette Ankle',
-      'Drawstring Linen',
     ],
     items: [
       'Wide-Leg Trousers',
@@ -572,14 +576,16 @@ const CATEGORY_BLUEPRINTS = [
       'Denim Jeans',
       'Cargo Trousers',
       'Flared Pants',
+      'Palazzo Trousers',
     ],
-    colors: ['Black', 'Taupe', 'Navy', 'Ecru', 'Espresso'],
+    colors: ['Black', 'Taupe', 'Navy', 'Ecru', 'Espresso', 'Indigo'],
     images: [
-      'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1475178626620-a4d074967452?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=700&q=80',
     ],
   },
   {
@@ -587,7 +593,7 @@ const CATEGORY_BLUEPRINTS = [
     name: 'Ethnic',
     sizes: APPAREL_SIZES,
     basePrice: 1299,
-    priceStep: 45,
+    priceStep: 80,
     styles: [
       'Embroidered Organza',
       'Zari-Bordered Silk',
@@ -595,10 +601,6 @@ const CATEGORY_BLUEPRINTS = [
       'Chanderi Anarkali',
       'Indo-Western Corset',
       'Handblock Cotton',
-      'Sequined Georgette',
-      'Velvet Festive',
-      'Draped Saree',
-      'Gota-Patti',
     ],
     items: [
       'Kurta Set',
@@ -606,40 +608,33 @@ const CATEGORY_BLUEPRINTS = [
       'Saree Gown',
       'Anarkali Dress',
       'Festive Co-ord',
+      'Silk Dupatta Set',
     ],
-    colors: ['Wine', 'Ivory Gold', 'Emerald', 'Rose Pink', 'Midnight'],
+    colors: ['Wine', 'Ivory Gold', 'Emerald', 'Rose Pink', 'Midnight', 'Saffron'],
     images: [
       'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=700&q=80',
       'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=700&q=80',
-      'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80',
-      'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1610030469668-8e9f641aaf27?auto=format&fit=crop&w=700&q=80',
+      'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80&hue=20',
+      'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80&hue=15',
     ],
   },
 ];
 
-const EXTRA_COLORS = [
-  'Pearl White',
-  'Midnight',
-  'Rosewood',
-  'Olive',
-  'Sandstone',
-];
-
-function generateFiveHundredPerCategory() {
+function generateUniqueProductsPerCategory() {
   const products = [];
 
   for (const cat of CATEGORY_BLUEPRINTS) {
-    const palette = [...cat.colors, ...EXTRA_COLORS].slice(0, 10);
-
-    for (let i = 0; i < 500; i++) {
+    // One product per unique image so no image ever repeats within a category
+    for (let i = 0; i < cat.images.length; i++) {
       const style = cat.styles[i % cat.styles.length];
-      const item = cat.items[Math.floor(i / cat.styles.length) % cat.items.length];
-      const color = palette[Math.floor(i / (cat.styles.length * cat.items.length)) % palette.length];
+      const item = cat.items[i % cat.items.length];
+      const color = cat.colors[i % cat.colors.length];
       const name = `${style} ${item} in ${color}`;
-      const price = cat.basePrice + (i % 12) * cat.priceStep;
+      const price = cat.basePrice + i * cat.priceStep;
       const compareAtPrice = Math.round((price * 2.15) / 50) * 50 + 49;
-      const imgUrl = cat.images[i % cat.images.length];
+      const imgUrl = cat.images[i];
 
       products.push({
         _id: `cat-${cat.slug}-${i + 1}`,
@@ -666,4 +661,4 @@ function generateFiveHundredPerCategory() {
   return products;
 }
 
-export const CATALOG_PRODUCTS = generateFiveHundredPerCategory();
+export const CATALOG_PRODUCTS = generateUniqueProductsPerCategory();
